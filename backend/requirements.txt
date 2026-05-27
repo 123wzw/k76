@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+osmnx
+numpy
+shapely
+geopandas
+python-multipart

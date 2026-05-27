@@ -1,0 +1,169 @@
+[gd_scene load_steps=4 format=3 uid="uid://city_generator_main_v3"]
+
+[ext_resource type="Script" path="res://scripts/main_controller.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/city_renderer.gd" id="2_renderer"]
+[ext_resource type="Script" path="res://scripts/api_client.gd" id="3_api"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="CityRenderer" type="Node2D" parent="."]
+script = ExtResource("2_renderer")
+
+[node name="APIClient" type="Node2D" parent="."]
+script = ExtResource("3_api")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 0)
+zoom = Vector2(1, 1)
+enabled = true
+
+[node name="ControlPanel" type="Control" parent="."]
+anchor_right = 0.32
+anchor_bottom = 1.0
+grow_horizontal = 2
+
+[node name="Background" type="ColorRect" parent="ControlPanel"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.1, 0.1, 0.12, 0.95)
+
+[node name="Title" type="Label" parent="ControlPanel"]
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 360.0
+offset_bottom = 45.0
+text = "City Generator v3"
+theme_override_font_sizes/font_size = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ControlPanel"]
+offset_left = 20.0
+offset_top = 60.0
+offset_right = 360.0
+offset_bottom = 700.0
+theme_override_constants/separation = 3
+
+[node name="LatLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Latitude"
+
+[node name="LatInput" type="LineEdit" parent="ControlPanel/VBoxContainer"]
+placeholder_text = "Enter latitude (-90 to 90)"
+
+[node name="LonLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Longitude"
+
+[node name="LonInput" type="LineEdit" parent="ControlPanel/VBoxContainer"]
+placeholder_text = "Enter longitude (-180 to 180)"
+
+[node name="RadiusLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Radius (meters, 100-1500)"
+
+[node name="RadiusInput" type="LineEdit" parent="ControlPanel/VBoxContainer"]
+placeholder_text = "500 (suggested)"
+
+[node name="HSeparator" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="StyleLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Style"
+
+[node name="StyleContainer" type="HBoxContainer" parent="ControlPanel/VBoxContainer"]
+theme_override_constants/separation = 8
+
+[node name="StyleOption" type="OptionButton" parent="ControlPanel/VBoxContainer/StyleContainer"]
+custom_minimum_size = Vector2(200, 30)
+
+[node name="SeedLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Seed (optional)"
+
+[node name="SeedContainer" type="HBoxContainer" parent="ControlPanel/VBoxContainer"]
+
+[node name="SeedInput" type="LineEdit" parent="ControlPanel/VBoxContainer/SeedContainer"]
+custom_minimum_size = Vector2(200, 30)
+placeholder_text = "Random seed (optional)"
+
+[node name="HSeparator2" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="ButtonContainer" type="HBoxContainer" parent="ControlPanel/VBoxContainer"]
+theme_override_constants/separation = 8
+
+[node name="GenerateButton" type="Button" parent="ControlPanel/VBoxContainer/ButtonContainer"]
+text = "Generate"
+custom_minimum_size = Vector2(100, 35)
+
+[node name="CancelButton" type="Button" parent="ControlPanel/VBoxContainer/ButtonContainer"]
+text = "Cancel"
+custom_minimum_size = Vector2(70, 35)
+
+[node name="ClearButton" type="Button" parent="ControlPanel/VBoxContainer/ButtonContainer"]
+text = "Clear"
+custom_minimum_size = Vector2(70, 35)
+
+[node name="ProgressContainer" type="VBoxContainer" parent="ControlPanel/VBoxContainer"]
+theme_override_constants/separation = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="ControlPanel/VBoxContainer/ProgressContainer"]
+custom_minimum_size = Vector2(0, 18)
+value = 0.0
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="ControlPanel/VBoxContainer/ProgressContainer"]
+text = ""
+horizontal_alignment = 1
+
+[node name="HSeparator3" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="ZoomLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Zoom Level"
+
+[node name="ZoomContainer" type="HBoxContainer" parent="ControlPanel/VBoxContainer"]
+theme_override_constants/separation = 6
+
+[node name="ZoomMinus" type="Button" parent="ControlPanel/VBoxContainer/ZoomContainer"]
+text = "-"
+custom_minimum_size = Vector2(30, 25)
+
+[node name="ZoomSlider" type="HSlider" parent="ControlPanel/VBoxContainer/ZoomContainer"]
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(200, 25)
+
+[node name="ZoomPlus" type="Button" parent="ControlPanel/VBoxContainer/ZoomContainer"]
+text = "+"
+custom_minimum_size = Vector2(30, 25)
+
+[node name="HSeparator4" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="StatusTitle" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Status"
+
+[node name="StatusContainer" type="PanelContainer" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+
+[node name="StatusLabel" type="Label" parent="ControlPanel/VBoxContainer/StatusContainer"]
+text = "Ready"
+
+[node name="HSeparator5" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="InfoTitle" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Information"
+
+[node name="InfoContainer" type="PanelContainer" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 70)
+
+[node name="InfoLabel" type="Label" parent="ControlPanel/VBoxContainer/InfoContainer"]
+text = "No data loaded"
+autowrap_mode = 2
+
+[node name="HSeparator6" type="HSeparator" parent="ControlPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 6)
+
+[node name="HelpTitle" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Controls"
+
+[node name="HelpLabel" type="Label" parent="ControlPanel/VBoxContainer"]
+text = "Mouse Wheel: Zoom | Middle Drag: Pan\nLarge areas (>800m) may timeout"
+autowrap_mode = 2
